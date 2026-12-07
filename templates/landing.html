@@ -3,7 +3,7 @@
 {% block body %}
 <header class="topbar">
   <a href="{{ url_for('index') }}" class="brand-link">
-    <img src="{{ url_for('serve_assets', filename='logo.png') }}" alt="TUGMA" class="brand-logo">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="TUGMA" class="brand-logo">
     <div class="brand-text-wrap">
       <span class="brand-title">TUGMA</span>
       <span class="brand-sub">Peer tutoring at DLSU-D</span>
@@ -14,7 +14,7 @@
   </div>
 </header>
 
-<section style="background: linear-gradient(110deg, rgba(5,48,31,0.75), rgba(0,72,42,0.50)), url('{{ url_for('serve_assets', filename='LaSalle_LandingPage_Banner.jpg') }}') center 5%/cover no-repeat; color: #fff; padding: 64px 48px;">
+<section style="background: linear-gradient(110deg, rgba(5,48,31,0.75), rgba(0,72,42,0.50)), url('{{ url_for('static', filename='img/LaSalle_LandingPage_Banner.jpg') }}') center 5%/cover no-repeat; color: #fff; padding: 64px 48px;">
   <div style="max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
     <div style="max-width: 560px;">
       <div style="font-size: 13px; font-weight: 700; color: #D4E9DD; margin-bottom: 10px;">Find your perfect study match</div>
@@ -26,7 +26,7 @@
       </div>
     </div>
     <div style="text-align: center;">
-      <img src="{{ url_for('serve_assets', filename='logo.png') }}" alt="TUGMA" style="width: 160px; height: 160px; object-fit: contain;">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="TUGMA" style="width: 160px; height: 160px; object-fit: contain;">
       <div style="font-size: 32px; font-weight: 800; letter-spacing: 0.04em; margin-top: 10px;">TUGMA</div>
       <div style="font-size: 11px; letter-spacing: 0.14em; color: rgba(255,255,255,0.8);">TUTOR-STUDENT UNIFIED<br>GRAPH-BASED MATCHING APPROACH</div>
     </div>
@@ -53,7 +53,7 @@
 
 <footer style="background: var(--forest); color: rgba(255,255,255,0.88); padding: 18px 36px; margin-top: 64px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
   <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px;">
-    <img src="{{ url_for('serve_assets', filename='logo.png') }}" alt="" style="width: 28px; height: 28px; border-radius: 6px;">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" style="width: 28px; height: 28px; border-radius: 6px;">
     TUGMA
   </div>
   <div style="font-size: 12px; color: rgba(255,255,255,0.75);">

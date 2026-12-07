@@ -1,10 +1,7 @@
-# Creates an administrator account. Run from the repository root:
+# Creates the default local administrator account. Run from the repository root:
 #
 #     python -m scripts.create_admin
-#
-# The password is typed at a hidden prompt; nothing is hardcoded.
 
-import getpass
 import sys
 
 from services.auth_service import AuthError, create_admin

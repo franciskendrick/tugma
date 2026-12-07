@@ -1,7 +1,6 @@
 # Generates database/big_seed.sql (70 students + 30 tutors = 100 profiles).
 # Deterministic: the same output every run.   python generate_big_seed.py > big_seed.sql
 import random
-from collections import Counter, defaultdict
 
 R = random.Random(2026)
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
