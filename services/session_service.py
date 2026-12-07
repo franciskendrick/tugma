@@ -3,7 +3,7 @@
 # The matching engine only SUGGESTS tutors. Capacity is enforced here, when
 # a tutor accepts. Every function re-checks roles against the database.
 
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 
 from services.auth_service import AuthError, PermissionDenied, require_role
 from src.scheduling import ScheduleManager

@@ -1,5 +1,4 @@
 import sqlite3
-from datetime import timedelta
 
 import pytest
 

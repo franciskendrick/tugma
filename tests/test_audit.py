@@ -16,7 +16,7 @@ Each test has a short comment naming the exact file + line of the defect.
 
 import sqlite3
 from datetime import time
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import networkx as nx
 import pytest
@@ -757,7 +757,8 @@ class TestFlaskRouteAudit:
             "email": "alice@test.com",
             "name": "Alice",
         }
-        monkeypatch.setattr(tugma_app, "current_user", lambda: fake_user)
+        import routes.helpers as route_helpers
+        monkeypatch.setattr(route_helpers, "current_user", lambda: fake_user)
 
         # Patch inject_globals to avoid DB calls on every request
         monkeypatch.setattr(
@@ -807,8 +808,9 @@ class TestFlaskRouteAudit:
                 cur = self.connection.execute(q, p); self.connection.commit(); return cur
             def close(self): pass
 
+        import routes.helpers as route_helpers
         fake_db = _FakeDB(conn)
-        monkeypatch.setattr(tugma_app, "get_db", lambda: fake_db)
+        monkeypatch.setattr(route_helpers, "get_db", lambda: fake_db)
 
         with tugma_app.app.test_client() as c:
             with c.session_transaction() as sess:
@@ -835,7 +837,8 @@ class TestFlaskRouteAudit:
             if subject_id is None:
                 raise AuthError("subject_id is required")
 
-        monkeypatch.setattr(tugma_app, "remove_need", strict_remove)
+        import routes.portal as route_portal
+        monkeypatch.setattr(route_portal, "remove_need", strict_remove)
 
         resp = client.post("/classes/need/delete", data={})
         assert resp.status_code == 302, (
@@ -859,7 +862,8 @@ class TestFlaskRouteAudit:
             if subject_id is None:
                 raise AuthError("subject_id is required")
 
-        monkeypatch.setattr(tugma_app, "remove_teach", strict_remove)
+        import routes.portal as route_portal
+        monkeypatch.setattr(route_portal, "remove_teach", strict_remove)
 
         resp = client.post("/classes/teach/delete", data={})
         # remove_teach is NOT wrapped in try/except in the route → 500
@@ -884,7 +888,8 @@ class TestFlaskRouteAudit:
             if schedule_id is None:
                 raise AuthError("schedule_id is required")
 
-        monkeypatch.setattr(tugma_app, "delete_class", strict_delete)
+        import routes.portal as route_portal
+        monkeypatch.setattr(route_portal, "delete_class", strict_delete)
 
         resp = client.post("/calendar/class/delete", data={})
         assert resp.status_code == 302, (
@@ -943,11 +948,13 @@ class TestFlaskRouteAudit:
             "email": "bob@test.com",
             "name": "Bob",
         }
-        monkeypatch.setattr(tugma_app, "current_user", lambda: fake_tutor)
+        import routes.helpers as route_helpers
+        import routes.portal as route_portal
+        monkeypatch.setattr(route_helpers, "current_user", lambda: fake_tutor)
 
         # Mock set_capacity and set_languages to avoid a real DB
-        monkeypatch.setattr(tugma_app, "set_capacity", MagicMock())
-        monkeypatch.setattr(tugma_app, "set_languages", MagicMock())
+        monkeypatch.setattr(route_portal, "set_capacity", MagicMock())
+        monkeypatch.setattr(route_portal, "set_languages", MagicMock())
 
         resp = client.post("/profile/settings", data={
             "languages": ["Filipino"],

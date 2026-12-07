@@ -1,31 +1,15 @@
-# Shared pipeline + presentation helpers (used by the admin portal and the
-# student/tutor portal). Coordinates src/; contains no matching logic.
+"""Shared pipeline and presentation helpers for the TUGMA web application.
 
-# Main entry point for the TUGMA Streamlit web application.
-# Handles the user interface and coordinates the different system components.
-#
-# This file contains NO mathematical logic. Every step of the pipeline
-#   Data -> Sets -> Logic -> Relation -> Graph -> Matching
-# is delegated to the corresponding module in src/.
+Coordinates src/ (Discrete Structures engine) without duplicating mathematical logic:
+  Data -> Sets -> Logic -> Relation -> Graph -> Matching
+"""
 
-import sqlite3
 from collections import Counter
-from datetime import time
 from functools import lru_cache
-from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
 
-from services.auth_service import (
-    AuthError,
-    PermissionDenied,
-    get_user,
-    list_accounts,
-    require_role,
-    set_account_active,
-)
-from services.migrations import DB_PATH, ensure_database
+from services.migrations import DB_PATH
 from src.database import Database
 from src.sets import SetOperations
 from src.scheduling import ScheduleManager
@@ -33,48 +17,14 @@ from src.logic import CompatibilityLogic
 from src.relations import CompatibilityRelation
 from src.graph import BipartiteGraph
 from src.matching import CapacityMatcher
-from src.visualization import TUGMAVisualizer
 
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 LANGUAGES = ["Filipino", "English"]
 
 
-# ----------------------------------------------------------------------
-# Helpers
-# ----------------------------------------------------------------------
-def fmt_time(value):
-    """Format a time object or HH:MM string as HH:MM."""
-    return value if isinstance(value, str) else value.strftime("%H:%M")
-
-
-def fmt_slot(slot):
-    return (
-        f"{slot['day'][:3]} "
-        f"{fmt_time(slot['start_time'])}–{fmt_time(slot['end_time'])}"
-    )
-
-
-def slots_to_df(slots):
-    return pd.DataFrame(
-        [
-            {
-                "Day": s["day"],
-                "Start": fmt_time(s["start_time"]),
-                "End": fmt_time(s["end_time"]),
-            }
-            for s in slots
-        ],
-        columns=["Day", "Start", "End"],
-    )
-
-
 class Services:
-    """Bundles the src/ components around ONE shared database connection.
-
-    Connections are created per run and closed afterwards, because
-    Streamlit may execute reruns on different threads.
-    """
+    """Bundles the src/ components around ONE shared database connection."""
 
     def __init__(self):
         self.db = Database(DB_PATH)
@@ -321,9 +271,6 @@ def run_pipeline(db_signature, capacity_mode, uniform_capacity, multi_subject=Fa
         svc.close()
 
 
-SUBJECT_HINT = "Subjects"
-
-
 def fmt12(value):
     """'14:30' or time -> '2:30 PM'."""
     if isinstance(value, str):
@@ -346,60 +293,3 @@ def to_minutes(value):
         hour, minute = map(int, value.split(":"))
         return hour * 60 + minute
     return value.hour * 60 + value.minute
-
-
-def _block_priority(text):
-    """When blocks overlap, the most specific one is drawn: a booked session
-    beats a class, and a class beats plain free time."""
-    if text.startswith("Session"):
-        return 10
-    if text.startswith("Pending"):
-        return 9
-    if text in ("Free", "Available"):
-        return 1
-    return 5  # a class (subject code)
-
-
-def timetable(blocks, label, column_labels=None):
-    """Weekly grid (30-minute rows, Mon-Sat) as a styled table.
-
-    blocks: dicts with day, start_time, end_time and optional 'text'.
-    column_labels: optional {day name: header text}, e.g. {"Monday": "Mon 30"}.
-    """
-    rows = range(7 * 60, 17 * 60, 30)
-    grid = {
-        day: [
-            max(
-                (
-                    b.get("text", label)
-                    for b in blocks
-                    if b["day"] == day
-                    and to_minutes(b["start_time"]) < start + 30
-                    and to_minutes(b["end_time"]) > start
-                ),
-                key=_block_priority,
-                default="",
-            )
-            for start in rows
-        ]
-        for day in DAYS
-    }
-    df = pd.DataFrame(
-        grid, index=[fmt12(f"{m // 60}:{m % 60:02d}") for m in rows]
-    )
-    if column_labels:
-        df = df.rename(columns=column_labels)
-
-    def color(cell):
-        if not cell:
-            return ""
-        if cell.startswith("Session"):
-            return "background-color: #dbeafe; color: #1e3a8a"
-        if cell.startswith("Pending"):
-            return "background-color: #fef3c7; color: #78350f"
-        if cell in ("Free", "Available"):
-            return "background-color: #d9f2e3; color: #14532d"
-        return "background-color: #fde2e2; color: #7f1d1d"
-
-    styler = df.style
-    return (getattr(styler, "map", None) or styler.applymap)(color)
