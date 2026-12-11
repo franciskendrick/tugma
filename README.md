@@ -1,7 +1,8 @@
 # TUGMA
 
-> **Tutor-Student Unified Graph-based Matching Approach**  
-> A peer-tutoring matching platform for De La Salle University–Dasmariñas (DLSU-D), built as an integrated final project for **Discrete Structures 1 (`S-CSPC212`)**, **Data Structures and Algorithms (`S-ITCS214`)**, and **Human-Computer Interaction (`S-ITCS215`)**.
+> A peer-tutoring matching platform for **De La Salle University–Dasmariñas (DLSU-D)** students, built as an integrated final project for *Discrete Structures 1 (`S-CSPC212`)*, *Data Structures and Algorithms (`S-ITCS214`)*, and *Human-Computer Interaction (`S-ITCS215`)*.
+
+*TUGMA* (**T**utor-Student **U**nified **G**raph-Based **M**atching **A**pproach) pairs students and peer tutors across exact course codes and availability slots using a **Highest-Label Preflow-Push** maximum flow network engine.
 
 ---
 
@@ -35,6 +36,7 @@ At DLSU-D, existing academic support channels face two major structural barriers
 | [System Architecture](docs/architecture.md) | Layered Flask architecture, pipeline data flow, and module-by-module inventory |
 | [Database Schema](docs/database_schema.md) | 15-table SQLite ERD, constraints, 3NF normalization, and schema migrations (v1–v5) |
 | [HCI Design & Evaluation](docs/hci_design.md) | Survey/interview findings (`F1`–`F8`), personas, Figma design system, WCAG 2.2 AA audit, and usability/SUS results (`81.5` mean SUS) |
+| [Contributing Guide](CONTRIBUTING.md) | Branching workflow, coding standards, database migration rules, and pre-PR testing checklist |
 
 ---
 
@@ -75,6 +77,8 @@ TUGMA/
 ├── app.py                      # Flask application entry point
 ├── pytest.ini                  # Pytest configuration
 ├── requirements.txt            # Python dependencies
+├── LICENSE                     # MIT License
+├── CONTRIBUTING.md             # Development workflow & coding standards
 ├── README.md
 │
 ├── routes/                     # Modular Flask route handlers
@@ -179,9 +183,12 @@ TUGMA uses a 15-table normalized SQLite database (`database/schema.sql` + `servi
 ## Authors & Acknowledgments
 
 **TUGMA, Section BCS21, College of Information and Computer Studies (CICS), De La Salle University–Dasmariñas**:
-- **De Leon, Johnrhei Matthew** — *UI Designer*
-- **Maddumba, Francis Kendrick V.** — *Full Stack Developer*
-- **Priolo, Chriswilter Alijandrew F.** — *UX Designer*
+
+| Contributor | Role | Contribution |
+| :--- | :--- | :--- |
+| **Francis Kendrick V. Maddumba** | Full Stack Developer | System architecture, Flask backend (`app.py`, `routes/`), `services/` business logic, `src/` Discrete Structures & DSA matching engine, SQLite schema/migrations, and `pytest` suite |
+| **Chriswilter Alijandrew F. Priolo** | UX Designer | User research, UX wireframing and prototyping, usability testing, and feature validation |
+| **Johnrhei Matthew De Leon** | UI Designer | Visual & interface design, WCAG 2.2 AA accessibility audit, and UI components |
 
 Submitted in partial fulfillment of:
 - S-CSPC212: **Discrete Structures 1** (*Marnelli Erquita*)
@@ -190,4 +197,4 @@ Submitted in partial fulfillment of:
 
 ## License
 
-Developed as an academic prototype for De La Salle University–Dasmariñas (2026). All rights reserved by the authors.
+This project is open-sourced under the [MIT License](LICENSE).
